@@ -115,7 +115,7 @@ const form = reactive({
   published_at: new Date().toISOString().slice(0, 16), is_pinned: false,
 })
 
-const { data, pending, refresh } = await useAsyncData('admin-news', () =>
+const { data, pending, refresh } = useAsyncData('admin-news', () =>
   get<{ items: News[]; total: number }>('/news/', { limit: 200 })
 )
 

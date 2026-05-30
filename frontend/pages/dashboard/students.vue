@@ -71,7 +71,7 @@ const selectedCircle = ref('all')
 const search = ref('')
 
 // Get teacher's circles
-const { data: circlesData } = await useAsyncData('teacher-circles', () =>
+const { data: circlesData } = useAsyncData('teacher-circles', () =>
   get<{ items: any[] }>('/circles/my')
 )
 
@@ -82,7 +82,7 @@ const circleOptions = computed(() => [
 ])
 
 // Get enrollments for selected circle
-const { data: studentsData, pending } = await useAsyncData(
+const { data: studentsData, pending } = useAsyncData(
   () => `students-${selectedCircle.value}`,
   () => get<{ items: any[] }>('/users/', {
     role: 'student',

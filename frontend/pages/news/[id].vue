@@ -59,7 +59,7 @@ import { MagnifyingGlassIcon } from '@heroicons/vue/24/outline'
 const route = useRoute()
 const { get } = useApi()
 
-const { data: news, pending } = await useAsyncData(`news-${route.params.id}`, () =>
+const { data: news, pending } = useAsyncData(`news-${route.params.id}`, () =>
   get<News>(`/news/${route.params.id}`)
 )
 

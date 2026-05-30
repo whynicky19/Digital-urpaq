@@ -93,7 +93,7 @@ const tabs = [
   { value: 'rejected', label: 'Отклонённые' },
 ]
 
-const { data, pending } = await useAsyncData('my-applications', () =>
+const { data, pending } = useAsyncData('my-applications', () =>
   get<{ items: Application[]; total: number }>('/applications/my')
 )
 

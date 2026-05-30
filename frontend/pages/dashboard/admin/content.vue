@@ -135,10 +135,10 @@ const form = reactive({
   circle_id: null as number | null,
 })
 
-const { data, pending, refresh } = await useAsyncData('content-list', () =>
+const { data, pending, refresh } = useAsyncData('content-list', () =>
   get<{ items: Content[]; total: number }>('/content/', { limit: 200 })
 )
-const { data: circlesData } = await useAsyncData('circles-for-content', () =>
+const { data: circlesData } = useAsyncData('circles-for-content', () =>
   get<{ items: any[] }>('/circles/', { limit: 200 })
 )
 

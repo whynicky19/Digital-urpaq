@@ -129,7 +129,7 @@ const saving = ref(false)
 
 const queryKey = computed(() => `users-${page.value}-${search.value}-${roleFilter.value}-${activeFilter.value}`)
 
-const { data, pending, refresh } = await useAsyncData(queryKey, () =>
+const { data, pending, refresh } = useAsyncData(queryKey, () =>
   get<{ items: any[]; total: number }>('/users/', {
     skip: (page.value - 1) * pageSize,
     limit: pageSize,

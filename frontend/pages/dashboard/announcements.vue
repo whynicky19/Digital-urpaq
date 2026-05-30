@@ -76,7 +76,7 @@ const saving = ref(false)
 
 const form = reactive({ title: '', content: '', is_pinned: false })
 
-const { data, pending, refresh } = await useAsyncData('teacher-news', () =>
+const { data, pending, refresh } = useAsyncData('teacher-news', () =>
   get<{ items: News[] }>('/news/', { type: 'announcement', limit: 100 })
 )
 

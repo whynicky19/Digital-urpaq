@@ -98,7 +98,7 @@ const tabs = [
   { value: 'banner', label: 'Баннеры' },
 ]
 
-const { data, pending } = await useAsyncData('news-list', () =>
+const { data, pending } = useAsyncData('news-list', () =>
   get<{ items: News[]; total: number }>('/news/', { limit: 100 })
 )
 
